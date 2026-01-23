@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { QrCode, ArrowLeft, Check, AlertCircle } from 'lucide-react';
+import { QrCode, LogOut, Check, AlertCircle } from 'lucide-react';
 import { Scanner } from './Scanner';
-import { addStamp, getStoredUser } from '../services/storage';
+import { addStamp } from '../services/storage';
 import { User } from '../types';
 
 interface AdminViewProps {
-  onBack: () => void;
+  onLogout: () => void;
 }
 
-export const AdminView: React.FC<AdminViewProps> = ({ onBack }) => {
+export const AdminView: React.FC<AdminViewProps> = ({ onLogout }) => {
   const [isScanning, setIsScanning] = useState(false);
   const [lastScannedUser, setLastScannedUser] = useState<User | null>(null);
   const [scanStatus, setScanStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -41,11 +41,10 @@ export const AdminView: React.FC<AdminViewProps> = ({ onBack }) => {
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
        <header className="bg-gray-800 border-b border-gray-700 sticky top-0 z-10">
         <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={onBack} className="p-2 -ml-2 text-gray-400 hover:text-white transition">
-            <ArrowLeft size={20} />
-          </button>
           <h1 className="font-bold text-lg">Admin Console</h1>
-          <div className="w-8" />
+          <button onClick={onLogout} className="p-2 -mr-2 text-gray-400 hover:text-white transition flex items-center gap-1 text-xs">
+            <LogOut size={16} /> Logout
+          </button>
         </div>
       </header>
 
@@ -87,7 +86,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ onBack }) => {
             </button>
         </div>
 
-        {/* Recent Stats (Mock) */}
+        {/* Recent Stats */}
         {lastScannedUser && (
              <div className="w-full bg-gray-800 rounded-xl p-6 border border-gray-700 mt-8">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Last Transaction</h3>

@@ -1,6 +1,10 @@
 export interface User {
   id: string;
-  name: string;
+  username: string;
+  password?: string; // Stored in DB
+  name: string; // Display name (can be same as username)
+  email: string;
+  phone: string;
   stamps: number;
   maxStamps: number;
   history: StampEvent[];
